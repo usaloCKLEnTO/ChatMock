@@ -43,70 +43,57 @@ See [DOCKER.md](DOCKER.md)
 
 ```bash
 # 1. Sign in with your ChatGPT account
+# If you are running this on a headless server, append --headless
 chatmock login
 
 # 2. Start the server
 chatmock serve
 ```
 
+
 The server runs at `http://127.0.0.1:8000` by default. Use `http://127.0.0.1:8000/v1` as your base URL for OpenAI-compatible apps.
 
 <br>
 
-## Usage
+## Example usage
 
-<details open>
-<summary><b>Python</b></summary>
+<details>
+<summary><strong>Raycast Integration</strong></summary>
 
-```python
-from openai import OpenAI
+1. **Configure the Host URL**
+   Open your Raycast Extensions preferences, navigate to the **Ollama** settings section, and input the host URL (default is `127.0.0.1:8000`).
+   <img width="587" height="211" alt="Raycast Ollama Host URL configuration" src="https://github.com/user-attachments/assets/012c576b-189a-4b96-832d-bb054d484f2b" />
 
-client = OpenAI(
-    base_url="http://127.0.0.1:8000/v1",
-    api_key="anything"  # not checked
-)
+2. **Sync Your Models**
+   Click the **Sync Models** button, which will register all available models.
 
-response = client.chat.completions.create(
-    model="gpt-5.4",
-    messages=[{"role": "user", "content": "hello"}]
-)
-print(response.choices[0].message.content)
-```
-
+3. **Start Chatting**
+   Open the Raycast AI Chat interface. You will now see model slugs which you can chat with.
 </details>
 
 <details>
-<summary><b>cURL</b></summary>
+<summary><strong>Terax (Agentic Terminal) Integration</strong></summary>
 
-```bash
-curl http://127.0.0.1:8000/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gpt-5.4",
-    "messages": [{"role": "user", "content": "hello"}]
-  }'
-```
+1. **Configure the provider settings**
+   Open your Terax settings, and switch to the **Models** tab, add a new provider (**OpenAI Compatible**), and input the host URL (default is `http://127.0.0.1:8000/v1`), along with the model IDs you wish to use (API key may be anything).
+   <img width="700" height="337" alt="image" src="https://github.com/user-attachments/assets/d1faf4e2-1969-417d-881e-5fb72f9aa252" />
 
+2. **Favourite, and start using it!** <br>
+   Go back to your main chat window, select the model by going to the OpenAI Compatible icon, and clicking the model there (you may favourite it here to quickly select it the next time if you switch between models)
+   <img width="456" height="465" alt="image" src="https://github.com/user-attachments/assets/b9d2ba22-5747-4335-b095-8ec0fb2bb30c" />
 </details>
 
 <br>
 
 ## Supported Models
 
+- `gpt-5.6-sol`
+- `gpt-5.6-terra`
+- `gpt-5.6-luna`
 - `gpt-5.5`
 - `gpt-5.4`
 - `gpt-5.4-mini`
-- `gpt-5.2`
-- `gpt-5.1`
-- `gpt-5`
-- `gpt-5.3-codex`
 - `gpt-5.3-codex-spark`
-- `gpt-5.2-codex`
-- `gpt-5-codex`
-- `gpt-5.1-codex`
-- `gpt-5.1-codex-max`
-- `gpt-5.1-codex-mini`
-- `codex-mini`
 
 <br>
 
@@ -130,7 +117,7 @@ All flags go after `chatmock serve`. These can also be set as environment variab
 
 | Flag | Env var | Options | Default | Description |
 |------|---------|---------|---------|-------------|
-| `--reasoning-effort` | `CHATGPT_LOCAL_REASONING_EFFORT` | none, minimal, low, medium, high, xhigh | medium | How hard the model thinks |
+| `--reasoning-effort` | `CHATGPT_LOCAL_REASONING_EFFORT` | none, minimal, low, medium, high, xhigh, max, ultra | medium | How hard the model thinks |
 | `--reasoning-summary` | `CHATGPT_LOCAL_REASONING_SUMMARY` | auto, concise, detailed, none | auto | Thinking summary verbosity |
 | `--reasoning-compat` | `CHATGPT_LOCAL_REASONING_COMPAT` | legacy, o3, think-tags | think-tags | How reasoning is returned to the client |
 | `--fast-mode` | `CHATGPT_LOCAL_FAST_MODE` | true/false | false | Priority processing for supported models |
@@ -142,7 +129,7 @@ All flags go after `chatmock serve`. These can also be set as environment variab
 
 ```json
 {
-  "model": "gpt-5.4",
+  "model": "gpt-5.6-sol",
   "messages": [{"role": "user", "content": "latest news on ..."}],
   "responses_tools": [{"type": "web_search"}],
   "responses_tool_choice": "auto"
@@ -156,7 +143,7 @@ All flags go after `chatmock serve`. These can also be set as environment variab
 
 ```json
 {
-  "model": "gpt-5.4",
+  "model": "gpt-5.6-sol",
   "input": "summarize this",
   "fast_mode": true
 }
@@ -166,7 +153,7 @@ All flags go after `chatmock serve`. These can also be set as environment variab
 
 <br>
 
-## Notes
+## Important notice
 
 Use responsibly and at your own risk. This project is not affiliated with OpenAI.
 
